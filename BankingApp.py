@@ -3,12 +3,9 @@
 def take_name():
     while True:
         name = input("Enter your name: ").strip()
-        try:
-            if  name != " " and name.replace(" ","").isalpha():
-                return name
-        except ValueError:
-            print("Name must contain letters only and it cannot be empty")
-        break
+        if  name != " " and name.replace(" ","").isalpha():
+            return name
+        print("Name must contain letters only and it cannot be empty")
 
 
 
@@ -25,7 +22,7 @@ def take_amount(prompt):
         if amount != amount or amount in (float("inf"), float("-inf")):
             print("invalid amount")
             
-        if amount < 0:
+        elif amount < 0:
             print("Amount cannot be negative")
             
         elif amount == 0:
@@ -51,7 +48,6 @@ def extra_charges(amount):
     rate = 0.01
     if amount > high_value_limit:
         charges = charges + (amount * rate)
-    print(amount,charges)
     return round(charges,2)
 
 
@@ -75,7 +71,7 @@ def Withdrawal(balance,amount):
             print(f"Available Rs {balance}\n")
             return balance
         balance = round(balance - total,2)
-        print(f"Wihtdraw Amount Rs {amount} | charges {charges}")
+        print(f"Withdraw Amount Rs {amount} | charges {charges}")
         return balance
     else:
         print("Insufficient Balance!")
@@ -88,7 +84,7 @@ def show_balance(name,balance):
 #Everything All At Once
 
 def BankSystem():
-    print("\n------Bankinng System------\n")
+    print("\n------Banking System------\n")
     name = take_name()
     balance = show_opening_balance()
     
@@ -100,7 +96,7 @@ def BankSystem():
         choice = input("Choose and option: ").strip()
         
         if choice == "1":
-            amount = take_amount("\nEnter the Desposit amount: ")
+            amount = take_amount("\nEnter the Deposit amount: ")
             balance=deposit(balance,amount)
         elif choice == "2":
             amount = take_amount("\nEnter Withdraw amount: ")
