@@ -1,78 +1,92 @@
-def bankSys():
-    
+
+
+def take_name():
     while True:
         name = input("Enter your name: ").strip()
         
-        if not name == " " :
-            print("Name cannot be empty")
-            break
+        if name != " " and name.replace("","").isalpha():
+            return name
+        print("Name must contain letters only and it cannot be empty")
+        break        
+
+
+def take_amount(prompt):
+    while True:
+        deposit_amt = input(prompt).strip()
         
-    raw_balance = input("Enter your Balance: ").strip()
-
+        try:
+            amount = float(deposit_amt)
+        except ValueError:
+            print("Invalid input. Please enter a number")
+            continue
         
-    if not raw_balance:
-        print("Wrong inputs")
-        return None, None
-
-    balance = int(raw_balance)
-
-    if name == "NSW" and balance == 10000:
-        print("Entered name and account no is correct")
-        return name, balance
-
-    print("Wrong inputs")
-    return None, None
-
-
-def deposit():
-    deposit_amt = int(input("Enter the amount you want to deposit: "))
-    
-    if deposit_amt <= 0:
-        print("invalid amount")
-        return balance
-    if deposit_amt > 1000:
-        print(f"Deposit Successful {balance + deposit_amt}")
-        return balance
-    if deposit_amt <100000:
-        print(f"Deposit Successful {balance + deposit_amt}")
-        return balance
-    else:
-        print("Wrong inputs")
+        if amount != amount or amount in (float("inf"), float("-inf")):
+            print("invalid amount")
+            
+        if amount < 0:
+            print("Amount cannot be negative")
+            
+        elif amount == 0:
+            print(f"Amount must be greater than zero")
         
+        else:
+            return amount
 
-def Withdrawal(balance):
-    raw = input("Enter the amount you want to withdraw: ").strip()
-    if not raw:
-        print("Withdrawal unsuccessful: amount cannot be empty.")
-        return balance
+
+
+def show_opening_balance():
+    MIN_OPENING_BALANCE = 500
+    while True:
+        amount = take_amount("Enter Opening Balance:RS ")
+        if amount >= MIN_OPENING_BALANCE:
+            return amount
+        print("Minimum opening balance is Rs",MIN_OPENING_BALANCE)
+
+
+def extra_charge(amount,txn_type):
+    charge = 0
+    HIGH_VALUE_LIMIT = 10000   
+    if txn_type == "withdraw" and amount > HIGH_VALUE_LIMIT:
+        charge = charge + amount * HIGH_VALUE_LIMIT
+    return round(charge,2)
+
+
+def deposit(balance,amount):
+    charge = extra_charge(amount,"deposit")
+    balance = round(balance + amount - charge,2)
+    print("Deposited Rs", amount, charge)
+    return balance
     
-    withdraw_amt = int(raw)
     
-    if withdraw_amt <= 0:
-        print("Withdrawal unsuccessful: enter a positive amount.")
+def Withdrawal(balance,amount):
+    charge = extra_charge(amount,"Withdraw")
+    total = amount + cahrge
+
+    if charge > balance:
+        print("Insufficient Balance!")
+        print(f"Required Rs {total} amount {amount} charge {charge}")
+        print(f"Available Rs {balance}")
         return balance
-
-    if withdraw_amt <= 5000:
-        fee = 10
-    elif withdraw_amt <= 10000:
-        fee = 20
-    else:
-        fee = 30
-
-    total_deduction = withdraw_amt + fee
-
-    if balance >= total_deduction:
-        balance -= total_deduction
-        print(f"Transaction Successful. Remaining balance: {balance}")
-        print(f"Transaction fee Rs.{fee} deducted")
-    else:
-        print("Balance is low")
-
+    balance = round(balance - total,2)
+    print(f"Wihtdraw Rs {amount} | charge {charge}")
     return balance
 
 
-name, balance = bankSys()
+def show_balance(name,balance):
+    print(f"Current balance for {name}: Rs{balance}")
 
-if balance is not None:
-    balance = Withdrawal(balance)
 
+#Everything All At Once
+
+def BankSystem():
+    print()
+
+
+
+# take_name()
+# take_amount(prompt="Enter an amount you want to deposit")
+# show_opening_balance()
+# extra_charge(amount=1000,txn_type="Withdraw")
+# deposit(balance=1000,amount=10000)
+# Withdrawal()
+# show_balance()
