@@ -35,19 +35,19 @@ def take_amount(prompt):
 
 
 def show_opening_balance():
-    MIN_OPENING_BALANCE = 500
+    min_opening_balance = 500
     while True:
         amount = take_amount("Enter Opening Balance :RS ")
-        if amount >= MIN_OPENING_BALANCE:
+        if amount >= min_opening_balance:
             return amount
-        print("Minimum opening balance is Rs",MIN_OPENING_BALANCE)
+        print("Minimum opening balance is Rs",min_opening_balance)
 
 
 def extra_charge(amount,txn_type):
     charge = 0
-    HIGH_VALUE_LIMIT = 10000   
-    if txn_type == "withdraw" and amount > HIGH_VALUE_LIMIT:
-        charge = charge + amount * HIGH_VALUE_LIMIT
+    high_vlaue_limit = 10000   
+    if txn_type == "withdraw" and amount > high_vlaue_limit:
+        charge = charge + amount * high_vlaue_limit
     return round(charge,2)
 
 
@@ -86,7 +86,12 @@ def BankSystem():
     print("Account created Successfully!")
     show_balance(name,balance)
     
-    
+    While True:
+        print("\n1. Deposit 2. Withdraw 3. Check Balance 4. Exit")
+        choice = input("Choose and option: ").strip()
+        
+        if choice == "1":
+            
 
 
 
