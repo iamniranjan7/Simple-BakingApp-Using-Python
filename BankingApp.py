@@ -37,7 +37,7 @@ def take_amount(prompt):
 def show_opening_balance():
     MIN_OPENING_BALANCE = 500
     while True:
-        amount = take_amount("Enter Opening Balance:RS ")
+        amount = take_amount("Enter Opening Balance :RS ")
         if amount >= MIN_OPENING_BALANCE:
             return amount
         print("Minimum opening balance is Rs",MIN_OPENING_BALANCE)
@@ -79,7 +79,14 @@ def show_balance(name,balance):
 #Everything All At Once
 
 def BankSystem():
-    print()
+    print("------Bankinng System------")
+    name = take_name()
+    balance = show_opening_balance()
+    
+    print("Account created Successfully!")
+    show_balance(name,balance)
+    
+    
 
 
 
@@ -90,3 +97,5 @@ def BankSystem():
 # deposit(balance=1000,amount=10000)
 # Withdrawal()
 # show_balance()
+
+BankSystem()
